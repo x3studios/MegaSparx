@@ -1,10 +1,6 @@
 name: Unpack MegaSparx source bootstrap
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'bootstrap/*.b64'
   workflow_dispatch:
 
 permissions:
