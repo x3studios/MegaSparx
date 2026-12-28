@@ -1,0 +1,46 @@
+name: Unpack MegaSparx source bootstrap
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'bootstrap/MegaSparx-v0.3.0.tar.gz.b64'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  unpack-source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Extract source tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="bootstrap/MegaSparx-v0.3.0.tar.gz.b64"
+          if [[ ! -f "$archive" ]]; then
+            echo "Bootstrap archive is already removed; nothing to do."
+            exit 0
+          fi
+          mkdir -p /tmp/megasparx-source
+          base64 --decode "$archive" | tar -xz --strip-components=1 -C /tmp/megasparx-source
+          cp -a /tmp/megasparx-source/. .
+          rm -rf bootstrap
+          rm -f .github/workflows/unpack-source.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add MegaSparx v0.3.0 Rust and Tauri source"
+          git push
+
+      - name: Start Windows installer build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run build-windows.yml --ref main
