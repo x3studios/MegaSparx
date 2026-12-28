@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <title>MegaSparx v0.3.0</title>
+  <link rel="icon" href="./icons/bolt.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-theme="dark">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><img src="./icons/bolt.svg" alt=""></div>
+        <div><div class="brand-name">MegaSparx</div><div class="brand-version">STUDY WORKSPACE · 0.3.0</div></div>
+      </div>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="navigation" aria-label="Main navigation">
+        <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span><span>Overview</span></button>
+        <button class="nav-item" data-page="study"><span class="nav-icon">✳</span><span>Study coach</span></button>
+        <button class="nav-item" data-page="notes"><span class="nav-icon">▤</span><span>My notes</span></button>
+        <button class="nav-item" data-page="tools"><span class="nav-icon">⌘</span><span>Study tools</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="local-card"><span class="local-dot"></span><div><strong>Stored locally</strong><small>Notes and settings stay on this device.</small></div></div>
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span><span>Settings</span></button>
+        <div class="sidebar-footer">x3studios <span>·</span> MegaSparx</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><div class="eyebrow" id="page-eyebrow">YOUR WORKSPACE</div><h1 id="page-title">Overview</h1></div>
+        <div class="topbar-actions"><span class="native-pill"><span class="native-dot"></span> Native desktop app</span><button id="theme-toggle" class="icon-button" title="Toggle theme" aria-label="Toggle theme">◐</button></div>
+      </header>
+
+      <section class="page active" id="page-home">
+        <div class="welcome-panel">
+          <div class="welcome-copy"><div class="eyebrow light-eyebrow">MEGASPARX 0.3.0</div><h2>Make progress.<br><span>Understand the work.</span></h2><p>A focused space for explanations, revision notes and the small steps that build real understanding.</p><button class="primary-button" data-goto="study">Open study coach <span>→</span></button></div>
+          <div class="welcome-graphic" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="graphic-bolt">ϟ</div><div class="graphic-caption">LEARN<br>BY DOING</div></div>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">YOUR ACTIVITY</div><h2>Workspace snapshot</h2></div></div>
+        <div class="stat-grid">
+          <article class="stat-card"><div class="stat-label">Saved notes</div><div class="stat-value" id="stat-notes">0</div><div class="stat-foot">Your personal reference library</div></article>
+          <article class="stat-card"><div class="stat-label">Study tools</div><div class="stat-value">03</div><div class="stat-foot">Explain, revise and prepare</div></article>
+          <article class="stat-card"><div class="stat-label">Storage</div><div class="stat-value stat-word">On-device</div><div class="stat-foot">SQLite + local JSON settings</div></article>
+        </div>
+        <div class="home-grid">
+          <article class="content-card quick-card"><div class="card-top"><div><div class="eyebrow">PICK UP A TASK</div><h3>What are you working on?</h3></div><span class="card-symbol">✳</span></div><p>Enter a concept or question yourself. The study coach will teach the method and guide your next step.</p><button class="text-button" data-goto="study">Start learning <span>→</span></button></article>
+          <article class="content-card quick-card"><div class="card-top"><div><div class="eyebrow">KEEP IT USEFUL</div><h3>Save what matters</h3></div><span class="card-symbol">▤</span></div><p>Build your own revision notes and keep explanations you want to revisit.</p><button class="text-button" data-goto="notes">Open notes <span>→</span></button></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-study">
+        <div class="page-intro"><div class="eyebrow">GUIDED LEARNING</div><h2>Study coach</h2><p>Paste or type the material you are working through. You stay in control of the task; the coach explains concepts and gives you a next step.</p></div>
+        <div class="study-layout">
+          <div class="content-card study-input-card">
+            <label for="study-prompt">Topic or question</label>
+            <textarea id="study-prompt" rows="7" maxlength="8000" placeholder="Enter the concept or question you want to understand..."></textarea>
+            <div class="field-meta"><span>Do not include passwords or personal information.</span><span id="prompt-count">0 / 8,000</span></div>
+            <label for="student-work" class="secondary-label">Your working so far <span class="optional">OPTIONAL</span></label>
+            <textarea id="student-work" rows="4" maxlength="4000" placeholder="Show your attempt, method or where you got stuck..."></textarea>
+            <div class="button-row"><button id="explain-button" class="primary-button">Explain the method <span>→</span></button><button id="clear-study" class="secondary-button">Clear</button></div>
+            <div class="privacy-note"><span class="privacy-icon">◇</span><span>Your text is sent only to the AI endpoint configured in Settings when you press Explain.</span></div>
+          </div>
+          <div class="content-card response-card">
+            <div class="response-header"><div><div class="eyebrow">TUTOR RESPONSE</div><h3>Understand the next step</h3></div><span class="response-status" id="response-status">READY</span></div>
+            <div class="response-body placeholder" id="response-body"><div class="response-mark">✳</div><strong>Your explanation will appear here.</strong><p>The coach focuses on the underlying idea, the reasoning and one practical next step rather than giving you a ready-to-submit answer.</p></div>
+            <div class="response-actions" id="response-actions" hidden><button id="save-explanation" class="text-button">Save to notes <span>＋</span></button><button id="copy-explanation" class="text-button">Copy text <span>↗</span></button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-notes">
+        <div class="page-intro page-intro-row"><div><div class="eyebrow">YOUR REFERENCE LIBRARY</div><h2>My notes</h2><p>Notes are stored in a local SQLite database on this device.</p></div><button class="primary-button" id="new-note">New note <span>＋</span></button></div>
+        <div class="notes-layout">
+          <div class="content-card notes-list-card"><div class="list-heading"><h3>Saved notes</h3><span id="notes-count">0 ITEMS</span></div><div id="notes-list" class="notes-list"><div class="empty-state">No notes saved yet.</div></div></div>
+          <div class="content-card note-editor"><div class="eyebrow">NOTE EDITOR</div><input id="note-title" class="note-title-input" maxlength="180" placeholder="Untitled note"><textarea id="note-content" rows="13" maxlength="100000" placeholder="Write your revision notes here..."></textarea><div class="button-row"><button class="primary-button" id="save-note">Save note <span>→</span></button><button class="secondary-button" id="delete-note" disabled>Delete</button></div></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-tools">
+        <div class="page-intro"><div class="eyebrow">SMALL UTILITIES</div><h2>Study tools</h2><p>Useful local utilities. Website navigation opens in your normal browser; MegaSparx does not control school websites.</p></div>
+        <div class="tools-grid">
+          <article class="content-card tool-card"><div class="tool-icon">↗</div><div class="eyebrow">BROWSER HAND-OFF</div><h3>Open a study resource</h3><p>Open a website in your default browser. You navigate and interact with the site yourself.</p><label for="resource-url">Website URL</label><input id="resource-url" type="url" value="https://maths.sparx-learning.com/" placeholder="https://example.com"><button class="primary-button" id="open-resource">Open in browser <span>↗</span></button></article>
+          <article class="content-card tool-card"><div class="tool-icon">▧</div><div class="eyebrow">IMAGE PROCESSING</div><h3>Resize a study image</h3><p>Use the Rust image processor to make a smaller copy of a local diagram or reference image.</p><label for="image-path">Full image file path</label><input id="image-path" type="text" placeholder="C:\\Users\\You\\Pictures\\diagram.png"><label for="image-size" class="secondary-label">Maximum dimension</label><select id="image-size"><option value="1024">1024 px</option><option value="1600" selected>1600 px</option><option value="2048">2048 px</option><option value="4096">4096 px</option></select><button class="primary-button" id="process-image">Create optimized copy <span>→</span></button><div class="tool-result" id="image-result" aria-live="polite"></div></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-intro"><div class="eyebrow">PREFERENCES</div><h2>Settings</h2><p>Configure the app and your AI connection. API keys are kept in the Windows credential store, not in the JSON settings file.</p></div>
+        <div class="settings-grid">
+          <article class="content-card settings-card"><div class="eyebrow">APPEARANCE</div><h3>Interface</h3><label for="theme-setting">Theme</label><select id="theme-setting"><option value="dark">Dark</option><option value="light">Light</option></select><div class="setting-divider"></div><div class="eyebrow">AI CONNECTION</div><h3>Compatible chat endpoint</h3><label for="ai-endpoint">API base URL</label><input id="ai-endpoint" type="url" value="https://api.openai.com/v1"><label for="ai-model" class="secondary-label">Model name</label><input id="ai-model" type="text" value="gpt-4o-mini"><label for="api-key" class="secondary-label">API key <span class="optional">SAVED SECURELY</span></label><input id="api-key" type="password" autocomplete="off" placeholder="Paste API key to update it"><div class="key-status" id="key-status">No API key configured.</div><button id="save-settings" class="primary-button">Save settings <span>→</span></button></article>
+          <article class="content-card settings-card"><div class="eyebrow">ARCHITECTURE</div><h3>Native Rust core</h3><div class="architecture-list"><div><span>Desktop window</span><strong>Tauri 2</strong></div><div><span>Application logic</span><strong>Rust</strong></div><div><span>Persistent data</span><strong>SQLite</strong></div><div><span>Preferences</span><strong>JSON</strong></div><div><span>AI requests</span><strong>reqwest + rustls</strong></div><div><span>Credential storage</span><strong>Windows Credential Manager</strong></div><div><span>Image processing</span><strong>image crate</strong></div><div><span>Browser hand-off</span><strong>System default</strong></div></div><div class="security-callout"><strong>Privacy boundary</strong><p>There is no CDP control, school-site network interception, background question capture or automatic task interaction in this build.</p></div></article>
+        </div>
+      </section>
+
+      <footer class="app-footer"><span>MEGASPARX 0.3.0</span><span>Built by x3studios</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
