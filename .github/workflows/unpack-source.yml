@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'bootstrap/MegaSparx-v0.3.0.tar.gz.b64'
+      - 'bootstrap/*.b64'
   workflow_dispatch:
 
 permissions:
@@ -24,13 +24,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          archive="bootstrap/MegaSparx-v0.3.0.tar.gz.b64"
-          if [[ ! -f "$archive" ]]; then
-            echo "Bootstrap archive is already removed; nothing to do."
+          if ! compgen -G "bootstrap/*.b64" > /dev/null; then
+            echo "Bootstrap parts are already removed; nothing to do."
             exit 0
           fi
           mkdir -p /tmp/megasparx-source
-          base64 --decode "$archive" | tar -xz --strip-components=1 -C /tmp/megasparx-source
+          cat bootstrap/*.b64 | base64 --decode | tar -xz --strip-components=1 -C /tmp/megasparx-source
           cp -a /tmp/megasparx-source/. .
           rm -rf bootstrap
           rm -f .github/workflows/unpack-source.yml
